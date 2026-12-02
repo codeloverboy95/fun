@@ -1,163 +1,79 @@
 /* ==========================================================================
-   CONTENT CARDS, COPY BUTTON, RIDDLE REVEAL & LIGHTBOX
+   COMPACT CHAT-LIKE FEED CARDS & SINGLE-LINE CATEGORY + HASHTAG ROW
    ========================================================================== */
 .stage {
   width: 100%;
   max-width: 680px;
-  margin: 1.2rem auto;
-  padding: 0 0.9rem 2.5rem;
+  margin: 0.9rem auto;
+  padding: 0 0.85rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.35rem 1.15rem;
+  border-radius: 15px;
+  padding: 1.05rem 1.1rem;
+  scroll-margin-top: 4.5rem;
+  transition: border-color 0.2s ease;
 }
 
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.pill-cat {
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-}
-
-.pill-cat.jokes {
-  background: var(--gold-soft);
-  color: var(--gold);
-}
-
-.pill-cat.riddles {
-  background: var(--sky-soft);
-  color: var(--sky);
-}
-
-.pill-cat.images {
-  background: var(--pink-soft);
-  color: var(--pink);
-}
-
-.action-group {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.btn-action {
-  background: var(--hover);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 0.36rem 0.75rem;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.btn-action:hover {
-  background: var(--gold);
-  color: #101217;
+.card.is-highlighted {
   border-color: var(--gold);
 }
 
-.card-title {
-  font-size: 1.38rem;
+.card-header {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Single compact line: category badge + hashtags */
+.card-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.42rem;
+}
+
+.cat-mini {
+  font-size: 0.73rem;
   font-weight: 700;
-  margin-bottom: 0.8rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
   line-height: 1.35;
 }
 
-/* Exact line breaks & spacing preserved */
-.card-body {
-  font-size: 1.12rem;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  word-break: break-word;
-  padding: 0.9rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.cat-mini.jokes {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid rgba(244, 185, 66, 0.25);
 }
 
-/* --- Funny Image Display --- */
-.meme-frame {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 0.9rem 0;
-  text-align: center;
-}
-
-.meme-img {
-  max-width: 100%;
-  max-height: 62vh;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  cursor: zoom-in;
-  object-fit: contain;
-}
-
-.meme-caption {
-  margin-top: 0.65rem;
-  font-size: 1rem;
-  color: var(--muted);
-  white-space: pre-wrap;
-}
-
-/* --- Riddle Answer Box --- */
-.answer-box {
-  margin-top: 1rem;
-  padding: 0.85rem;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(56, 189, 248, 0.45);
-}
-
-.btn-reveal {
-  background: var(--sky);
-  color: #091318;
-  border: none;
-  border-radius: 8px;
-  padding: 0.42rem 0.85rem;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
-.answer-text {
-  margin-top: 0.65rem;
-  font-size: 1.08rem;
-  font-weight: 700;
+.cat-mini.riddles {
+  background: var(--sky-soft);
   color: var(--sky);
-  white-space: pre-wrap;
+  border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
+.cat-mini.images {
+  background: var(--pink-soft);
+  color: var(--pink);
+  border: 1px solid rgba(244, 114, 182, 0.25);
 }
 
 .tag-btn {
-  background: var(--hover);
+  background: transparent;
   color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 0.2rem 0.58rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
   cursor: pointer;
 }
 
@@ -166,11 +82,151 @@
   border-color: var(--gold);
 }
 
-.pager {
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+/* Main focus: clean & readable */
+.card-body {
+  font-size: 1.06rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.65;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.card-footer-actions {
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.btn-copy-clean {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid rgba(244, 185, 66, 0.32);
+  border-radius: 9px;
+  padding: 0.34rem 0.78rem;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.16s ease;
+}
+
+.btn-copy-clean:hover,
+.btn-copy-clean:active {
+  background: var(--gold);
+  color: #101217;
+  border-color: var(--gold);
+}
+
+.btn-copy-clean.is-copied {
+  background: var(--green);
+  color: #081211;
+  border-color: var(--green);
+}
+
+/* --- Funny Image Display --- */
+.meme-frame {
+  text-align: center;
+}
+
+.meme-img {
+  max-width: 100%;
+  max-height: 62vh;
+  border-radius: 12px;
+  cursor: zoom-in;
+  object-fit: contain;
+}
+
+.meme-caption {
+  margin-top: 0.65rem;
+  font-size: 1.03rem;
+  color: var(--text);
+  white-space: pre-line;
+  line-height: 1.62;
+}
+
+/* --- Riddle Answer Box --- */
+.answer-box {
+  margin-top: 0.8rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed rgba(56, 189, 248, 0.4);
+}
+
+.answer-head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-reveal {
+  background: var(--sky);
+  color: #091318;
+  border: none;
+  border-radius: 8px;
+  padding: 0.34rem 0.76rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.answer-text {
+  margin-top: 0.6rem;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--sky);
+  white-space: pre-line;
+  line-height: 1.62;
+}
+
+/* --- Load More Footer --- */
+.feed-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 0 1.5rem;
+}
+
+.btn-load-more {
+  background: var(--hover);
+  color: var(--gold);
+  border: 1px solid rgba(244, 185, 66, 0.4);
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-load-more:hover {
+  background: var(--gold);
+  color: #101217;
+}
+
+.feed-status {
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .empty-msg {

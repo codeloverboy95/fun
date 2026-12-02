@@ -5,11 +5,24 @@ window.CONFIG = {
   appName: "হাসির ভুবন",
   pinCode: "24434",
 
-  batches: {
-    jokes: ["data/jokes-1.js"],
-    riddles: ["data/riddles-1.js"],
-    images: ["data/images-1.js"]
-  },
+
+
+  allData: {
+      jokes: [
+        "data/jokes-1.js"
+        // "data/jokes-2.js"
+      ],
+      riddles: [
+        "data/riddles-1.js"
+        // "data/riddles-2.js"
+      ],
+      images: [
+        "data/images-1.js"
+        // "data/images-2.js"
+      ]
+    },
+
+
 
   categories: {
     jokes: {
@@ -18,6 +31,7 @@ window.CONFIG = {
       OFFICE: "বস ও অফিস",
       STUDY: "পড়াশোনা",
       FAMILY: "সংসার ও সম্পর্ক",
+      HUSBAND_WIFE:"স্বামী-স্ত্রী",
       TECH: "টেক ও লাইফ"
     },
     riddles: {
@@ -36,8 +50,11 @@ window.CONFIG = {
   },
 
 
-  
+
+
+
   tags: {
+    BASOR_RAT: "বাসর-রাত",
     STUDENT: "ছাত্র-শিক্ষক",
     EXAM: "পরীক্ষা",
     FUNNY: "ফানি",

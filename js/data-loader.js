@@ -1,8 +1,10 @@
 /* ==========================================================================
-   BATCH FILE LOADER & SAFE TAG/CATEGORY CLEANER
+   BATCH FILE LOADER, AUTO ID GENERATOR & TAG/CATEGORY CLEANER
    ========================================================================== */
 window.RAW_DATA = window.RAW_DATA || { jokes: [], riddles: [], images: [] };
 let loadPromise = null;
+let currentBatchTag = "b0";
+let itemSeq = 0;
 
 function cleanTags(tags) {
   if (!Array.isArray(tags)) return [];
@@ -16,12 +18,38 @@ function cleanTags(tags) {
   ];
 }
 
-function injectScript(src) {
+function makeBatchPrefix(filePath) {
+  const cleanName = String(filePath || "data")
+    .split("/")
+    .pop()
+    .replace(/\.js$/i, "")
+    .replace(/[^a-zA-Z0-9_-]/g, "_");
+  return cleanName || "batch";
+}
+
+function generateAutoId(mode) {
+  itemSeq += 1;
+  const modeShort = { jokes: "jk", riddles: "rd", images: "img" }[mode] || "item";
+  return `${modeShort}_${currentBatchTag}_${itemSeq}`;
+}
+
+function injectScript(src, mode) {
   return new Promise((resolve) => {
+    currentBatchTag = makeBatchPrefix(src);
+    const beforeLen = (window.RAW_DATA[mode] || []).length;
+
     const s = document.createElement("script");
     s.src = src;
     s.async = false;
-    s.onload = () => resolve(true);
+    s.onload = () => {
+      const list = window.RAW_DATA[mode] || [];
+      for (let i = beforeLen; i < list.length; i++) {
+        if (!list[i].id || !String(list[i].id).trim()) {
+          list[i].id = generateAutoId(mode);
+        }
+      }
+      resolve(true);
+    };
     s.onerror = () => {
       console.warn("Could not load file:", src);
       resolve(false);
@@ -33,27 +61,18 @@ function injectScript(src) {
 async function loadAllDataOnce() {
   if (loadPromise) return loadPromise;
 
-  const batches = window.CONFIG?.batches || {
-    jokes: ["data/jokes-1.js"],
-    riddles: ["data/riddles-1.js"],
-    images: ["data/images-1.js"]
-  };
-
-  const allFiles = [
-    ...(batches.jokes || []),
-    ...(batches.riddles || []),
-    ...(batches.images || [])
-  ];
+  const filesByType = window.CONFIG.allData;
 
   loadPromise = (async () => {
-    for (const file of allFiles) {
-      await injectScript(file);
-    }
-
     for (const mode of ["jokes", "riddles", "images"]) {
+      const files = filesByType[mode] || [];
+      for (const file of files) {
+        await injectScript(file, mode);
+      }
+
       const list = window.RAW_DATA[mode] || [];
-      window.RAW_DATA[mode] = list.map((item, idx) => ({
-        id: item.id || `${mode}_${idx + 1}`,
+      window.RAW_DATA[mode] = list.map((item) => ({
+        id: String(item.id || generateAutoId(mode)),
         title: item.title || "শিরোনামহীন",
         category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "সাধারণ",
         tags: cleanTags(item.tags),

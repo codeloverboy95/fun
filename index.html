@@ -6,7 +6,7 @@
   <title>হাসির ভুবন — জোকস, ধাঁধা ও ফানি ইমেজ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Split CSS Files -->
   <link rel="stylesheet" href="css/theme.css" />
@@ -88,13 +88,7 @@
       <div class="col-main">
         <header class="topbar">
           <button type="button" id="open-drawer" class="btn-icon" aria-label="মেনু">☰</button>
-          <input
-            type="search"
-            id="search-box"
-            class="search-box"
-            placeholder="শিরোনাম বা ট্যাগ দিয়ে খোঁজো..."
-          />
-          <button type="button" id="random-pick" class="btn-primary btn-sm">🎲 র‍্যান্ডম</button>
+          <span id="topbar-title" class="topbar-title">😂 জোকস</span>
         </header>
 
         <!-- Quick Tag Bar -->
@@ -119,12 +113,15 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite">হুবহু কপি হয়েছে!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">কপি হয়েছে</div>
 
   <!-- Split JavaScript Files -->
   <script src="config.js"></script>
   <script src="js/password.js"></script>
   <script src="js/data-loader.js"></script>
-  <script src="js/search-filter.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/drawer-nav.js"></script>
+  <script src="js/card-builder.js"></script>
+  <script src="js/feed-engine.js"></script>
+  <script src="js/app-boot.js"></script>
+</body>
 </html>
