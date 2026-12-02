@@ -1,0 +1,109 @@
+/* ==========================================================================
+   THEME COLORS, FONTS & BUTTONS
+   ========================================================================== */
+:root {
+  --bg: #0d0f14;
+  --panel: #151923;
+  --card: #1b202d;
+  --hover: #242a3b;
+  --text: #f1f3f7;
+  --muted: #9aa3b5;
+  --gold: #f4b942;
+  --gold-soft: rgba(244, 185, 66, 0.14);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.14);
+  --pink: #f472b6;
+  --pink-soft: rgba(244, 114, 182, 0.14);
+  --green: #2ec4b6;
+  --danger: #ff6b6b;
+  --line: rgba(255, 255, 255, 0.08);
+  --drawer-w: 280px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hind Siliguri", sans-serif;
+  line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.btn-icon {
+  background: var(--hover);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.42rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-icon:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #101217;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.btn-primary.btn-sm {
+  padding: 0.42rem 0.8rem;
+  font-size: 0.86rem;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.3rem;
+  transform: translate(-50%, 16px);
+  background: var(--green);
+  color: #081211;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 90;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

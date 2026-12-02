@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হাসির ভুবন — জোকস, ধাঁধা ও ফানি ইমেজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Split CSS Files -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/password.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/card.css" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4b942' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2'/%3E%3Cline x1='9' y1='9' x2='9.01' y2='9'/%3E%3Cline x1='15' y1='9' x2='15.01' y2='9'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       PASSWORD LOCK SCREEN (NUMBER ONLY)
+       ======================================================================== -->
+  <section id="lock-screen" class="lock-screen" aria-label="লক স্ক্রিন">
+    <div class="lock-box">
+      <div class="lock-badge">🔐</div>
+      <h1>হাসির ভুবন</h1>
+      <p>ভেতরে যেতে নম্বর পাসওয়ার্ড দাও</p>
+
+      <form id="lock-form" class="lock-form">
+        <input
+          type="number"
+          inputmode="numeric"
+          id="pin-input"
+          placeholder="পাসওয়ার্ড লিখো..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-primary">প্রবেশ করো</button>
+      </form>
+
+      <p id="pin-msg" class="pin-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN APPLICATION
+       ======================================================================== -->
+  <div id="main-app" class="main-app is-hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <div class="shell">
+      <!-- Left Sidebar -->
+      <aside id="drawer" class="drawer">
+        <div class="drawer-head">
+          <span class="logo">🎪 হাসির ভুবন</span>
+          <button type="button" id="close-drawer" class="btn-icon mobile-only" aria-label="বন্ধ করো">✕</button>
+        </div>
+
+        <!-- 3-Way Mode Switcher -->
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="jokes">😂 জোকস</button>
+          <button type="button" class="mode-btn" data-mode="riddles">🧩 ধাঁধা</button>
+          <button type="button" class="mode-btn" data-mode="images">🖼️ ইমেজ</button>
+        </div>
+
+        <!-- Mode-Specific Categories -->
+        <div class="side-block">
+          <div class="side-title">ক্যাটাগরি</div>
+          <div id="category-box" class="category-list"></div>
+        </div>
+
+        <!-- Items List -->
+        <div class="side-block side-grow">
+          <div class="side-title">
+            <span id="list-heading">তালিকা</span>
+            <span id="list-count" class="count-pill">0</span>
+          </div>
+          <div id="item-list" class="item-list"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <button type="button" id="lock-now" class="btn-lock">🔒 লক করো</button>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="col-main">
+        <header class="topbar">
+          <button type="button" id="open-drawer" class="btn-icon" aria-label="মেনু">☰</button>
+          <input
+            type="search"
+            id="search-box"
+            class="search-box"
+            placeholder="শিরোনাম বা ট্যাগ দিয়ে খোঁজো..."
+          />
+          <button type="button" id="random-pick" class="btn-primary btn-sm">🎲 র‍্যান্ডম</button>
+        </header>
+
+        <!-- Quick Tag Bar -->
+        <div id="quick-tags" class="quick-tags"></div>
+
+        <!-- Active Filter Info -->
+        <div id="filter-banner" class="filter-banner is-hidden">
+          <span id="filter-label"></span>
+          <button type="button" id="reset-filters" class="btn-clear">রিসেট ✕</button>
+        </div>
+
+        <!-- Main Content Stage -->
+        <main id="stage" class="stage"></main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true">
+    <button type="button" id="close-lightbox" class="lightbox-close" aria-label="বন্ধ করো">✕</button>
+    <img id="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">হুবহু কপি হয়েছে!</div>
+
+  <!-- Split JavaScript Files -->
+  <script src="config.js"></script>
+  <script src="js/password.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/search-filter.js"></script>
+  <script src="js/main.js"></script>
+</html>
