@@ -28,7 +28,9 @@ window.CONFIG = {
     jokes: {
       ALL: "সব জোকস",
       HUSBAND_WIFE:"স্বামী-স্ত্রী",
-      BREAST: "ব্রেস্ট"
+      BREAST: "ব্রেস্ট",
+      SUNDORI: "সুন্দরী",
+      OTHER: "অন্যান্য"
     },
     riddles: {
       ALL: "সব ধাঁধা",
@@ -54,6 +56,8 @@ window.CONFIG = {
     BREAST: "ব্রেস্ট",
     TWIST: "টুইস্ট",
     INNOCENT: "ইনোসেন্ট",
-    NAUGTY_INTENT: "দুষ্টু-ইচ্ছা"
+    NAUGTY_INTENT: "দুষ্টু-ইচ্ছা",
+    ZONTRO: "যন্ত্র",
+    SUNDORI: "সুন্দরী"
   }
 };
