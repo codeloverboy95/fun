@@ -177,6 +177,56 @@
   flex-wrap: wrap;
 }
 
+.answer-copy-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* --- Optional Collapsible Note Box (Jokes & Riddles) --- */
+.note-box {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(244, 185, 66, 0.35);
+}
+
+.note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-reveal-note {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+  border-radius: 8px;
+  padding: 0.34rem 0.76rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.btn-reveal-note:hover {
+  background: var(--gold);
+  color: #101217;
+}
+
+.note-text {
+  margin-top: 0.55rem;
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
 .btn-reveal {
   background: var(--sky);
   color: #091318;

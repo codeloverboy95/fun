@@ -8,23 +8,38 @@ window.RAW_DATA = window.RAW_DATA || { jokes: [], riddles: [], images: [] };
   const TAG = window.CONFIG?.tags || {};
 
   window.RAW_DATA.riddles.push(
-    {
-      id: "rd_01",
-      title: "শুকাতে দিলে ভেজে",
-      category: CAT.BRAIN,
-      tags: [TAG.EASY, TAG.BRAIN],
-      text: `কোন জিনিস রোদে শুকাতে দিলে নিজেই ভিজে যায়?`,
-      answer: "গামছা বা তোয়ালে"
-    },
-    {
-      id: "rd_02",
-      title: "বারো কুড়ি চোখ",
-      category: CAT.VILLAGE,
-      tags: [TAG.FRUIT, TAG.VILLAGE],
-      text: `এক গাছে এক বুড়ি,
-চোখ আছে তার বারো কুড়ি।
-বলো তো কী?`,
-      answer: "আনারস"
-    }
+
+{
+title: "লাজের কাজ",
+category: CAT.VILLAGE,
+tags: [TAG.VILLAGE, TAG.FUNNY],
+text: 
+`
+জামাই এল কাজে
+বলতে পারিনা লাজে,
+আমার একটু কাজ আছে দুই ঠ্যাঙয়ের মাঝে।
+`,
+
+answer: "গরুর দুধ দোহানোর কাজ",
+note: "গরু দুধ দোয়ানোর সময় গরুর দুই পায়ের মাঝখানে বসে কাজটি করতে হয়।"
+}
+
+,
+
+{
+title: "ভিতরে পড়েছে পানি",
+category: CAT.VILLAGE,
+tags: [TAG.VILLAGE, TAG.FUNNY, TAG.TWIST],
+text: `
+দৌড়িয়ে গিয়ে জড়িয়ে ধরে করছে টানাটানি,
+মধ্যখানে ঢুকিয়ে দিয়েছে, ভিতরে পড়েছে পানি।
+`,
+
+answer: "খেজুর গাছ থেকে রস পড়া",
+note: "গাছে দড়ি/হাঁড়ি বেঁধে কাটা অংশে নলি বসানো হলে তাতে রস জমে।"
+}
+
+
+
   );
 })();

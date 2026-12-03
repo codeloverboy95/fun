@@ -13,8 +13,8 @@ window.CONFIG = {
         // "data/jokes-2.js"
       ],
       riddles: [
-        "data/2-riddle/riddles-set-1.js"
-        // "data/riddles-2.js"
+        "data/2-riddle/riddles-set-1.js",
+        "data/2-riddle/riddles-english-set-1.js"
       ],
       images: [
         "data/3-image/image-set-1.js"
@@ -34,6 +34,7 @@ window.CONFIG = {
     },
     riddles: {
       ALL: "সব ধাঁধা",
+      ENGLISH: "English",
       BRAIN: "বুদ্ধির পরখ",
       VILLAGE: "গ্রাম্য ধাঁধা",
       MATH: "গণিত ও লজিক",

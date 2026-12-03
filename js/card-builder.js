@@ -105,13 +105,27 @@ function buildTextCard(entry, mode) {
   el.className = "card";
   el.id = `card-${entry.id}`;
 
-  const ansHtml = entry.answer
+  const cleanText = String(entry.text || "").replace(/^\n+|\n+$/g, "");
+  const cleanAnswer = String(entry.answer || "").trim();
+  const cleanNote = String(entry.note || "").trim();
+
+  const ansHtml = cleanAnswer
     ? `<div class="answer-box">
          <div class="answer-head">
-           <button type="button" class="btn-reveal">উত্তর দেখুন</button>
-           <button type="button" class="btn-copy-clean copy-ans-btn">উত্তর কপি</button>
+           <button type="button" class="btn-reveal reveal-ans-btn">উত্তর দেখুন</button>
+           <button type="button" class="btn-copy-clean copy-ans-btn is-hidden">উত্তর কপি</button>
          </div>
          <div class="answer-text is-hidden"></div>
+       </div>`
+    : "";
+
+  const noteHtml = cleanNote
+    ? `<div class="note-box">
+         <div class="note-head">
+           <button type="button" class="btn-reveal-note reveal-note-btn">নোট দেখুন</button>
+           <button type="button" class="btn-copy-clean copy-note-btn is-hidden">নোট কপি</button>
+         </div>
+         <div class="note-text is-hidden"></div>
        </div>`
     : "";
 
@@ -122,23 +136,42 @@ function buildTextCard(entry, mode) {
       <button type="button" class="btn-copy-clean copy-main-btn">কপি</button>
     </div>
     ${ansHtml}
+    ${noteHtml}
   `;
 
   el.querySelector(".card-title").textContent = entry.title;
   const mainCopyBtn = el.querySelector(".copy-main-btn");
-  el.querySelector(".card-body").textContent = String(entry.text || "").replace(/^\n+|\n+$/g, "");
-  mainCopyBtn.onclick = () => copyExact(entry.text, mainCopyBtn, "কপি");
+  el.querySelector(".card-body").textContent = cleanText;
+  mainCopyBtn.onclick = () => copyExact(cleanText, mainCopyBtn, "কপি");
 
-  if (entry.answer) {
+  if (cleanAnswer) {
     const ansEl = el.querySelector(".answer-text");
     const ansCopyBtn = el.querySelector(".copy-ans-btn");
-    ansEl.textContent = entry.answer;
-    el.querySelector(".btn-reveal").onclick = (e) => {
+    ansEl.textContent = cleanAnswer;
+
+    el.querySelector(".reveal-ans-btn").onclick = (e) => {
       ansEl.classList.remove("is-hidden");
+      ansCopyBtn.classList.remove("is-hidden");
       e.target.classList.add("is-hidden");
     };
-    ansCopyBtn.onclick = () => copyExact(entry.answer, ansCopyBtn, "উত্তর কপি");
+
+    ansCopyBtn.onclick = () => copyExact(cleanAnswer, ansCopyBtn, "উত্তর কপি");
   }
+
+  if (cleanNote) {
+    const noteEl = el.querySelector(".note-text");
+    const noteCopyBtn = el.querySelector(".copy-note-btn");
+    noteEl.textContent = cleanNote;
+
+    el.querySelector(".reveal-note-btn").onclick = (e) => {
+      noteEl.classList.remove("is-hidden");
+      noteCopyBtn.classList.remove("is-hidden");
+      e.target.classList.add("is-hidden");
+    };
+
+    noteCopyBtn.onclick = () => copyExact(cleanNote, noteCopyBtn, "নোট কপি");
+  }
+
   return el;
 }
 

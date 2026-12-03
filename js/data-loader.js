@@ -78,6 +78,7 @@ async function loadAllDataOnce() {
         tags: cleanTags(item.tags),
         text: item.text || "",
         answer: item.answer || "",
+        note: typeof item.note === "string" ? item.note.trim() : "", // <-- এই লাইনটি যোগ করো
         image: item.image || "",
         caption: item.caption || ""
       }));
