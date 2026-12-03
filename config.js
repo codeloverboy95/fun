@@ -9,15 +9,15 @@ window.CONFIG = {
 
   allData: {
       jokes: [
-        "data/jokes-1.js"
+        "data/1-jokes/jokes-set-1.js"
         // "data/jokes-2.js"
       ],
       riddles: [
-        "data/riddles-1.js"
+        "data/2-riddle/riddles-set-1.js"
         // "data/riddles-2.js"
       ],
       images: [
-        "data/images-1.js"
+        "data/3-image/image-set-1.js"
         // "data/images-2.js"
       ]
     },
@@ -27,12 +27,8 @@ window.CONFIG = {
   categories: {
     jokes: {
       ALL: "সব জোকস",
-      ADDA: "ফানি আড্ডা",
-      OFFICE: "বস ও অফিস",
-      STUDY: "পড়াশোনা",
-      FAMILY: "সংসার ও সম্পর্ক",
       HUSBAND_WIFE:"স্বামী-স্ত্রী",
-      TECH: "টেক ও লাইফ"
+      BREAST: "ব্রেস্ট"
     },
     riddles: {
       ALL: "সব ধাঁধা",
@@ -55,27 +51,9 @@ window.CONFIG = {
 
   tags: {
     BASOR_RAT: "বাসর-রাত",
-    STUDENT: "ছাত্র-শিক্ষক",
-    EXAM: "পরীক্ষা",
-    FUNNY: "ফানি",
-    BOSS: "বস",
-    LEAVE: "ছুটি",
-    OFFICE_LIFE: "অফিস-লাইফ",
-    FRIEND: "বন্ধু",
-    TEA: "চা",
-    ADDA: "আড্ডা",
-    COUPLE: "স্বামী-স্ত্রী",
-    FUN: "মজা",
-    PASSWORD: "পাসওয়ার্ড",
-    PHONE: "ফোন",
-    EASY: "সহজ",
-    BRAIN: "বুদ্ধি",
-    FRUIT: "ফল",
-    VILLAGE: "গ্রামবাংলা",
-    MATH: "গণিত",
-    LOGIC: "লজিক",
-    IMAGINATION: "কল্পনা",
-    MEME: "মিম",
-    VIRAL: "ভাইরাল"
+    BREAST: "ব্রেস্ট",
+    TWIST: "টুইস্ট",
+    INNOCENT: "ইনোসেন্ট",
+    NAUGTY_INTENT: "দুষ্টু-ইচ্ছা"
   }
 };
